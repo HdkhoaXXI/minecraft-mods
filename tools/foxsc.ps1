@@ -869,6 +869,61 @@ function Foxfind {
     }
 }
 
+function Get-FoxWikiActivity {
+    <# .SYNOPSIS
+    Tinh "hoat dong" cho ban do 3D (wiki muc 20): file nao vua sua trong 20 phut -> mat nao cua khoi.
+    Chi chay khi trang wiki hoi (moi 5 giay khi trang dang mo), khong co tien trinh theo doi rieng.
+    Them thu muc khac (vd tai lieu thiet ke): ghi moi dong mot duong dan vao tools\foxwiki_watch.txt #>
+    $root = Get-FoxRoot
+    $since = (Get-Date).AddMinutes(-20)
+    $dirs = @($root)
+    $extra = Join-Path $root 'tools\foxwiki_watch.txt'
+    if (Test-Path -LiteralPath $extra) {
+        $dirs += @(Get-Content -LiteralPath $extra | Where-Object { $_.Trim() -and (Test-Path -LiteralPath $_.Trim()) } | ForEach-Object { $_.Trim() })
+    }
+    # Tu khoa trong ten/duong dan file -> mat khoi
+    $rules = @(
+        @('AI', '02_SKILL|skill|goal|brain|\\ai\\|behavio'),
+        @('DL', '07_CHONG_TREO|nbt|save|data|counter|timer|treo'),
+        @('TT', '03_LEVEL|level|stat|attribute|thuoc_tinh|xp'),
+        @('TG', '05_KITSUNE|tame|thuan|owner|interact|kitsune'),
+        @('HT', '01_DUOI|tail|duoi|\\client\\|render|model|texture|anim|\.png$|\.bbmodel$'),
+        @('SR', '04_CAO_HOANG|06_PHOI_GIONG|breed|giong|spawn|worldgen|structure|island')
+    )
+    $skip = '\\(\.git|\.gradle|build|run|\.vscode)\\|FOX_WIKI\.html$|foxwiki_'
+    $events = @()
+    foreach ($d in $dirs) {
+        # Khong di vao .git / .gradle / build / run (rat nhieu file)
+        $items = Get-ChildItem -LiteralPath $d -Force -ErrorAction SilentlyContinue |
+            Where-Object { '.git', '.gradle', 'build', 'run', '.vscode' -notcontains $_.Name }
+        @($items | Where-Object { -not $_.PSIsContainer }) + @($items | Where-Object { $_.PSIsContainer } |
+            ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -Recurse -File -ErrorAction SilentlyContinue }) |
+            Where-Object { $_.LastWriteTime -gt $since -and $_.FullName -notmatch $skip } |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 30 |
+            ForEach-Object {
+                $f = $_
+                $faces = @($rules | Where-Object { $f.FullName -match $_[1] } | ForEach-Object { $_[0] })
+                if ($faces.Count -gt 0) {
+                    $events += @{ time = $f.LastWriteTime.ToUniversalTime().ToString('o'); faces = $faces; nodes = @(); what = "$($f.Name) vua sua" }
+                }
+            }
+    }
+    # Commit git gan day cung tinh la hoat dong
+    if (Get-Command git -ErrorAction SilentlyContinue) {
+        $log = @(git -C $root log --since=20.minutes --name-only '--pretty=format:@@%cI|%s' 2>$null)
+        $t = $null; $msg = ''
+        foreach ($line in $log) {
+            if ($line -like '@@*') { $parts = $line.Substring(2).Split('|', 2); $t = $parts[0]; $msg = $parts[1]; continue }
+            if (-not $line -or -not $t) { continue }
+            $faces = @($rules | Where-Object { $line -match $_[1] } | ForEach-Object { $_[0] })
+            if ($faces.Count -gt 0) {
+                $events += @{ time = ([DateTime]::Parse($t)).ToUniversalTime().ToString('o'); faces = $faces; nodes = @(); what = "commit: $msg" }
+            }
+        }
+    }
+    @{ updated = (Get-Date).ToUniversalTime().ToString('o'); events = @($events) } | ConvertTo-Json -Depth 4 -Compress
+}
+
 function Start-FoxWikiServerLoop {
     <# .SYNOPSIS
     HTTP server tren 127.0.0.1, chi phuc vu FOX_WIKI.html. Chay trong tien trinh nen do "fw -serve" tao. #>
@@ -892,7 +947,28 @@ function Start-FoxWikiServerLoop {
             } else {
                 # So khop nguyen chuoi, khong ghep duong dan tu URL vao o dia
                 $path = ($request.RawUrl -split '[?#]')[0]
-                if (('/', '/FOX_WIKI.html' -notcontains $path) -or
+                if ($path -eq '/foxwiki_activity.json') {
+                    # Ban do 3D hoi hoat dong; tinh lai toi da moi 4 giay
+                    if (-not $script:actCache -or ((Get-Date) - $script:actTime).TotalSeconds -ge 4) {
+                        $script:actCache = [Text.Encoding]::UTF8.GetBytes((Get-FoxWikiActivity))
+                        $script:actTime = Get-Date
+                    }
+                    $bytes = $script:actCache
+                    $response.ContentType = 'application/json; charset=utf-8'
+                    $response.Headers.Add('Cache-Control', 'no-store')
+                    $response.ContentLength64 = $bytes.Length
+                    if ($request.HttpMethod -eq 'GET') { $response.OutputStream.Write($bytes, 0, $bytes.Length) }
+                } elseif ($path -eq '/foxwiki_weights.json') {
+                    # Trong so domino do tools\foxweights.ps1 tinh tu ma nguon
+                    $wfile = Join-Path (Get-FoxRoot) 'foxwiki_weights.json'
+                    if (Test-Path -LiteralPath $wfile -PathType Leaf) {
+                        $bytes = [IO.File]::ReadAllBytes($wfile)
+                        $response.ContentType = 'application/json; charset=utf-8'
+                        $response.Headers.Add('Cache-Control', 'no-store')
+                        $response.ContentLength64 = $bytes.Length
+                        if ($request.HttpMethod -eq 'GET') { $response.OutputStream.Write($bytes, 0, $bytes.Length) }
+                    } else { $response.StatusCode = 404 }
+                } elseif (('/', '/FOX_WIKI.html' -notcontains $path) -or
                     -not (Test-Path -LiteralPath $wiki -PathType Leaf)) {
                     $response.StatusCode = 404
                 } else {

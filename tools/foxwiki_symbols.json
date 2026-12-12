@@ -1,0 +1,37 @@
+{
+  "_ghi_chu": "Moi node MC -> bieu thuc tim trong ma nguon MC 26.3 da giai ma. So cho dung = do lan. Sua o day khi doi node MC.",
+  "kieu_can_thiep": {
+    "_ghi_chu": "Trong so theo kieu can thiep. Khi mod co code: doc annotation Mixin ngay duoi dong '// foxwiki: <luat_mod> > <node_mc>'. Chua co code: dung nhan thay the / sua / them moi.",
+    "Overwrite": 1.0, "Redirect": 0.8, "InjectCancellable": 0.8, "WrapOperation": 0.8, "ModifyArg": 0.5, "ModifyVariable": 0.5, "ModifyReturnValue": 0.5, "Inject": 0.3,
+    "r": 1.0, "m": 0.5, "a": 0.3
+  },
+  "mc": {
+    "mc_goals": "\\bgoalSelector\\b",
+    "mc_avoid": "\\bAvoidEntityGoal\\b",
+    "mc_hunt": "\\b(StalkPreyGoal|FoxPounceGoal|STALKABLE_PREY)\\b",
+    "mc_sleep": "\\bSleepGoal\\b",
+    "mc_defend": "\\bDefendTrustedTargetGoal\\b",
+    "mc_breedgoal": "\\b(BreedGoal|FoxBreedGoal)\\b",
+    "mc_nbt": "\\b(addAdditionalSaveData|readAdditionalSaveData)\\b",
+    "mc_trusted": "\\b(DATA_TRUSTED_ID_0|DATA_TRUSTED_ID_1|getTrustedEntities)\\b",
+    "mc_age": "\\b(getAge|setAge)\\(",
+    "mc_moon": "\\b(MoonPhase|getMoonPhase|moonPhase)\\b",
+    "mc_hp": "\\bAttributes\\.MAX_HEALTH\\b",
+    "mc_speed": "\\bAttributes\\.(MOVEMENT_SPEED|ATTACK_DAMAGE)\\b",
+    "mc_death": "\\bdie\\(",
+    "mc_effects": "\\bMobEffectInstance\\b",
+    "mc_xp": "\\bExperienceOrb\\b",
+    "mc_interact": "\\bmobInteract\\(",
+    "mc_food": "\\b(FOX_FOOD|isFood\\()",
+    "mc_trust": "\\b(addTrustedEntity|trusts)\\(",
+    "mc_animal": "\\bextends Animal\\b",
+    "mc_model": "\\b(FoxModel|AdultFoxModel|BabyFoxModel)\\b",
+    "mc_render": "\\bFoxRenderer\\b",
+    "mc_anim": "\\b(crouchAmount|interestedAngle|isFaceplanted|isPouncing)\\b",
+    "mc_spawn": "\\b(checkFoxSpawnRules|FOXES_SPAWNABLE_ON)\\b",
+    "mc_variant": "\\b(SPAWNS_SNOW_FOXES|byBiome)\\b",
+    "mc_breed": "\\b(canMate|getBreedOffspring)\\(",
+    "mc_baby": "\\bisBaby\\(\\)",
+    "mc_struct": "\\bStructureTemplate\\b"
+  }
+}

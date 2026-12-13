@@ -1,123 +1,241 @@
 {
-    "generated":  "2026-12-12T15:18:18.1817352Z",
-    "source":  "Minecraft 26.3 sources jar",
-    "javaFiles":  7301,
-    "spread":  {
-                   "mc_goals":  {
-                                    "count":  414,
-                                    "w":  0.962
-                                },
-                   "mc_avoid":  {
-                                    "count":  46,
-                                    "w":  0.614
-                                },
-                   "mc_hunt":  {
-                                   "count":  7,
-                                   "w":  0.332
-                               },
-                   "mc_sleep":  {
-                                    "count":  3,
-                                    "w":  0.221
-                                },
-                   "mc_defend":  {
-                                     "count":  3,
-                                     "w":  0.221
-                                 },
-                   "mc_breedgoal":  {
-                                        "count":  36,
-                                        "w":  0.576
-                                    },
-                   "mc_nbt":  {
-                                  "count":  527,
-                                  "w":  1
-                              },
-                   "mc_trusted":  {
-                                      "count":  15,
-                                      "w":  0.442
-                                  },
-                   "mc_age":  {
-                                  "count":  101,
-                                  "w":  0.738
-                              },
-                   "mc_moon":  {
-                                   "count":  44,
-                                   "w":  0.607
-                               },
-                   "mc_hp":  {
-                                 "count":  75,
-                                 "w":  0.691
-                             },
-                   "mc_speed":  {
-                                    "count":  177,
-                                    "w":  0.827
-                                },
-                   "mc_death":  {
-                                    "count":  21,
-                                    "w":  0.493
-                                },
-                   "mc_effects":  {
-                                      "count":  371,
-                                      "w":  0.944
-                                  },
-                   "mc_xp":  {
-                                 "count":  53,
-                                 "w":  0.636
-                             },
-                   "mc_interact":  {
-                                       "count":  91,
-                                       "w":  0.721
-                                   },
-                   "mc_food":  {
-                                   "count":  60,
-                                   "w":  0.656
-                               },
-                   "mc_trust":  {
-                                    "count":  10,
-                                    "w":  0.382
-                                },
-                   "mc_animal":  {
-                                     "count":  39,
-                                     "w":  0.588
-                                 },
-                   "mc_model":  {
-                                    "count":  21,
-                                    "w":  0.493
-                                },
-                   "mc_render":  {
-                                     "count":  14,
-                                     "w":  0.432
-                                 },
-                   "mc_anim":  {
-                                   "count":  57,
-                                   "w":  0.648
-                               },
-                   "mc_spawn":  {
-                                    "count":  5,
-                                    "w":  0.286
-                                },
-                   "mc_variant":  {
-                                      "count":  8,
-                                      "w":  0.35
-                                  },
-                   "mc_breed":  {
-                                    "count":  62,
-                                    "w":  0.661
-                                },
-                   "mc_baby":  {
-                                   "count":  236,
-                                   "w":  0.872
-                               },
-                   "mc_struct":  {
-                                     "count":  231,
-                                     "w":  0.869
-                                 }
-               },
-    "types":  {
-                  "r":  1.0,
-                  "m":  0.5,
-                  "a":  0.3
-              },
-    "mixins":  [
-
-               ]
+  "generated": "2026-12-13T10:26:50.305718+00:00",
+  "source": "Minecraft 26.3 sources jar",
+  "javaFiles": 7301,
+  "spread": {
+    "mc_goals": {
+      "count": 414,
+      "w": 0.962
+    },
+    "mc_avoid": {
+      "count": 46,
+      "w": 0.614
+    },
+    "mc_hunt": {
+      "count": 7,
+      "w": 0.332
+    },
+    "mc_sleep": {
+      "count": 3,
+      "w": 0.221
+    },
+    "mc_defend": {
+      "count": 3,
+      "w": 0.221
+    },
+    "mc_breedgoal": {
+      "count": 36,
+      "w": 0.576
+    },
+    "mc_nbt": {
+      "count": 527,
+      "w": 1.0
+    },
+    "mc_trusted": {
+      "count": 15,
+      "w": 0.442
+    },
+    "mc_age": {
+      "count": 101,
+      "w": 0.738
+    },
+    "mc_moon": {
+      "count": 44,
+      "w": 0.607
+    },
+    "mc_hp": {
+      "count": 75,
+      "w": 0.691
+    },
+    "mc_speed": {
+      "count": 177,
+      "w": 0.827
+    },
+    "mc_death": {
+      "count": 21,
+      "w": 0.493
+    },
+    "mc_effects": {
+      "count": 371,
+      "w": 0.944
+    },
+    "mc_xp": {
+      "count": 53,
+      "w": 0.636
+    },
+    "mc_interact": {
+      "count": 91,
+      "w": 0.721
+    },
+    "mc_food": {
+      "count": 60,
+      "w": 0.656
+    },
+    "mc_trust": {
+      "count": 10,
+      "w": 0.382
+    },
+    "mc_animal": {
+      "count": 39,
+      "w": 0.588
+    },
+    "mc_model": {
+      "count": 21,
+      "w": 0.493
+    },
+    "mc_render": {
+      "count": 14,
+      "w": 0.432
+    },
+    "mc_anim": {
+      "count": 57,
+      "w": 0.648
+    },
+    "mc_spawn": {
+      "count": 5,
+      "w": 0.286
+    },
+    "mc_variant": {
+      "count": 8,
+      "w": 0.35
+    },
+    "mc_breed": {
+      "count": 62,
+      "w": 0.661
+    },
+    "mc_baby": {
+      "count": 236,
+      "w": 0.872
+    },
+    "mc_struct": {
+      "count": 231,
+      "w": 0.869
+    },
+    "mc_spread": {
+      "count": 40,
+      "w": 0.592
+    },
+    "mc_vault": {
+      "count": 17,
+      "w": 0.461
+    },
+    "mc_luck": {
+      "count": 25,
+      "w": 0.52
+    },
+    "mc_bat": {
+      "count": 3,
+      "w": 0.221
+    },
+    "mc_menu": {
+      "count": 21,
+      "w": 0.493
+    },
+    "mc_lantern": {
+      "count": 41,
+      "w": 0.596
+    },
+    "mc_recipe": {
+      "count": 72,
+      "w": 0.684
+    },
+    "mc_dmg": {
+      "count": 93,
+      "w": 0.725
+    },
+    "mc_cooldown": {
+      "count": 12,
+      "w": 0.409
+    },
+    "mc_shield": {
+      "count": 14,
+      "w": 0.432
+    },
+    "mc_tough": {
+      "count": 5,
+      "w": 0.286
+    },
+    "mc_armor": {
+      "count": 11,
+      "w": 0.396
+    },
+    "mc_kbres": {
+      "count": 20,
+      "w": 0.486
+    },
+    "mc_mouth": {
+      "count": 119,
+      "w": 0.764
+    },
+    "mc_dmgtype": {
+      "count": 3,
+      "w": 0.221
+    },
+    "mc_sonic": {
+      "count": 12,
+      "w": 0.409
+    },
+    "mc_prot": {
+      "count": 12,
+      "w": 0.409
+    },
+    "mc_hud": {
+      "count": 4,
+      "w": 0.257
+    },
+    "mc_heal": {
+      "count": 18,
+      "w": 0.47
+    },
+    "mc_maxabs": {
+      "count": 4,
+      "w": 0.257
+    },
+    "mc_absorbfx": {
+      "count": 7,
+      "w": 0.332
+    },
+    "mc_follow": {
+      "count": 35,
+      "w": 0.572
+    },
+    "mc_jump": {
+      "count": 10,
+      "w": 0.382
+    },
+    "mc_fall": {
+      "count": 10,
+      "w": 0.382
+    },
+    "mc_mobloot": {
+      "count": 23,
+      "w": 0.507
+    },
+    "mc_chest": {
+      "count": 21,
+      "w": 0.493
+    },
+    "mc_container": {
+      "count": 83,
+      "w": 0.707
+    },
+    "mc_chestmenu": {
+      "count": 59,
+      "w": 0.653
+    },
+    "mc_void": {
+      "count": 8,
+      "w": 0.35
+    },
+    "mc_tamefollow": {
+      "count": 15,
+      "w": 0.442
+    }
+  },
+  "types": {
+    "r": 1.0,
+    "m": 0.5,
+    "a": 0.3
+  },
+  "mixins": []
 }

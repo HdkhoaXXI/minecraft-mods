@@ -223,12 +223,39 @@ nav{width:310px;max-width:88vw}
 #lg-full,#lg-full.closed{grid-template-columns:1fr!important}
 #lg-box{grid-column:1!important;grid-row:1!important}
 nav #lg-panel{position:static!important;visibility:visible!important;display:block!important;width:auto!important;box-shadow:none!important;border:0!important;padding:0 18px 18px!important;background:transparent!important;overflow:visible!important;z-index:auto!important}
+/* Theme ngày (html.light) — nút ☀/☾ đầu thanh bên, nhớ bằng localStorage foxwiki.theme */
+#theme-btn{display:block;margin:0 18px 12px;width:calc(100% - 36px);background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font:13px Consolas,monospace;cursor:pointer;text-align:left}#theme-btn:hover{border-color:var(--accent)}
+html.light{--bg:#f6f4ef;--panel:#ffffff;--line:#d6d2c8;--fg:#23262e;--dim:#636a78;--accent:#c4621a;--accent2:#1a74a8;--ok:#2e9a50;--warn:#9a6c00;--code:#eeebe4;color-scheme:light}
+html.light nav{box-shadow:4px 0 18px #0002}
+html.light #nav-btn,html.light .lg-fbtn{background:#fffffff0;color:#23262e;border-color:#c9c4b8}
+html.light nav a:hover,html.light nav a.active{background:#f0ebe2}
+html.light th,html.light .tm-group td{background:#ebe7de!important}
+html.light tr:nth-child(even) td{background:#faf8f4}
+html.light .note{background:#fbf3ea}
+html.light .tag{background:#e9e5dc}
+html.light tr.tm-on td{background:#e4f2dc!important}
+html.light .st-row{background:#fbfaf7}
+html.light .st-node.sel{background:#e8eefb}
+html.light #st-panel.pop{box-shadow:0 12px 40px rgba(0,0,0,.18),0 0 0 1px #c9c4b8}
+html.light #lg-full{background:#eef0f4}
+html.light #lg-panel{background:#ffffff}
+html.light #lg-box{background:radial-gradient(ellipse at center,#ffffff 0%,#e3e7ee 100%)}
+html.light #lg-live{background:#f6f4ef}html.light #lg-live b{color:#000}
+html.light #br-tbl td[contenteditable]:focus{background:#fff6ea}
+html.light #br-tbl td.br-ed{color:#a6700a}
+html.light .b-poison,html.light #xp-tbl td.bad,html.light #pr-tbl td.bad,html.light #lg-info b.s-mo{color:#b83232;border-color:#b83232}
+html.light .b-rare,html.light .t-godzy{color:#7b3fb0;border-color:#7b3fb0}
+html.light .t-foxy{color:#3f7d14;border-color:#3f7d14}
+html.light #lg-info b.s-chot{color:#23803f}html.light #lg-info b.s-ban{color:#b8560f}
+html.light .lg-k i.ln{border-top-color:#59606f}
 </style>
+<script>try{if(localStorage.getItem('foxwiki.theme')==='light')document.documentElement.classList.add('light')}catch(e){}</script>
 </head>
 <body>
 <div id="wrap">
 <button type="button" id="nav-btn" title="Mở / đóng thanh bên: mục lục + điều khiển bản đồ" aria-label="Mở thanh bên">☰</button>
 <nav>
+  <button type="button" id="theme-btn" title="Đổi giao diện ngày / đêm">☾ Đêm</button>
   <h1>Fox Wiki</h1>
   <div class="sub">Minecraft 26.3 · đọc từ mã nguồn</div>
   <a href="#s1">1. Thuộc tính cơ bản</a>
@@ -733,7 +760,7 @@ Khi phối giống, con lấy biến thể của <strong>một trong hai bố m�
   <button type="button" id="lg-rot">⏸ Dừng xoay</button>
   <button type="button" id="lg-hot">Chỉ hiện va chạm và câu treo</button>
   <button type="button" id="lg-reset">Về góc nhìn ban đầu</button>
-  <button type="button" id="lg-sim">✨ Thử hoạt động</button>
+  <button type="button" id="lg-sim" aria-pressed="false">⚡ Kích hoạt</button>
 </div>
 <p id="lg-stat" class="tm-foot"></p>
 <h4>Chi tiết luật</h4>
@@ -752,7 +779,7 @@ Khi phối giống, con lấy biến thể của <strong>một trong hai bố m�
 </table>
 <p class="tm-foot">Dây <b>luật mod → lõi MC</b> cho biết mod tác động lên Minecraft thế nào: thêm mới · sửa · thay thế (ghi trong thẻ chi tiết khi bấm node). Mỗi dây nối thẳng từ luật mod tới <b>node MC gốc</b> (không tách bản sao; chốt 12/12/2026: bỏ quy tắc mặt cắt 1/2 để mỗi cơ chế MC chỉ có một node, chuỗi domino gọn hơn). <b>4 kiểu dây</b> (chốt 12/12/2026): thường không sáng = đã chốt · sáng trắng = chuỗi domino khi bấm node · sáng đỏ = va chạm/rủi ro · sóng màu chạy liên tục (màu mặt) = đang thiết kế (đang bàn, còn mở, câu treo). Dây càng dày = trọng số càng lớn (kiểu can thiệp thêm mới/sửa/thay thế × độ lan mã MC). <b>Độ sâu</b>: node lệch khỏi mặt 0–4 bậc, mỗi bậc = 1 đường kính node, càng nặng càng xa mặt. Luật mod theo số node bị kéo theo (domino tới bậc 2); lõi MC theo độ lan trong mã MC 26.3.</p>
 <p class="tm-foot">Mục "Mặt và node": cột <b>Mặt</b> bật/tắt riêng tấm mặt, cột <b>Node</b> bật/tắt các node chạm mặt đó. Khối luôn là lập phương, giãn đều theo mặt đông luật nhất. Kéo chuột trái để xoay, giữ chuột giữa để kéo mô hình, lăn để phóng to, bấm vào chấm để xem chi tiết. Vệt sóng mảnh chạy dọc dây đang thiết kế; mảng nào đang được sửa sẽ sáng và dồn xung (xem dòng "Hoạt động").</p>
-<p class="tm-foot">Dữ liệu theo tài liệu thiết kế <code>FoxAI_tai_lieu/</code> (mục lục <code>00_MUC_LUC.md</code>). Khi chốt luật mới, nhờ Claude thêm luật vào đúng mặt. Nguồn hoạt động: server wiki (<code>fw -serve</code>) trả <code>/foxwiki_activity.json</code> — chỉ tính khi trang đang mở, 5 giây một lần; file vừa sửa trong 20 phút → mặt sáng. Thêm thư mục khác vào <code>tools\foxwiki_watch.txt</code>.</p>
+<p class="tm-foot">Dữ liệu theo tài liệu thiết kế <code>FoxAI_tai_lieu/</code> (mục lục <code>00_MUC_LUC.md</code>). Khi chốt luật mới, nhờ Claude thêm luật vào đúng mặt. Nguồn hoạt động: server wiki (<code>fw -serve</code>) trả <code>/foxwiki_activity.json</code> — chỉ tính khi trang đang mở, 5 giây một lần; file vừa sửa trong 20 phút → mặt sáng. Trang tự tải lại khi FOX_WIKI.html trên máy đổi (server hỏi <code>/foxwiki_version.json</code> 3 giây một lần, giữ góc nhìn; đang gõ chữ thì chờ gõ xong). Thêm thư mục khác vào <code>tools\foxwiki_watch.txt</code>.</p>
 
 </aside>
 <div id="lg-box"><canvas id="lg-cv"></canvas><button type="button" class="lg-fbtn" id="lg-menu" title="Mở / đóng thẻ điều khiển bản đồ">☰ Điều khiển</button><button type="button" class="lg-fbtn" id="lg-fs">⛶ Toàn màn hình</button></div>
@@ -798,6 +825,13 @@ secs.forEach(s=>obs.observe(s));
 // ☰ Mục lục: thẻ cạnh bên bật/tắt. Mục 20 = bản đồ toàn trang; mục 1–19 = trang đọc thường.
 const navBtn=document.getElementById('nav-btn');
 navBtn.onclick=()=>document.body.classList.toggle('nav-open');
+// Nút ngày/đêm: đổi class html.light, nhớ trong localStorage
+{const tb=document.getElementById('theme-btn'),R=document.documentElement;const show=()=>{const l=R.classList.contains('light');tb.textContent=l?'☀ Ngày':'☾ Đêm';tb.title=l?'Đang: ngày — bấm để chuyển sang đêm':'Đang: đêm — bấm để chuyển sang ngày'};
+ tb.onclick=()=>{const l=R.classList.toggle('light');try{localStorage.setItem('foxwiki.theme',l?'light':'dark')}catch(e){}show()};show();}
+// Bấm ra ngoài thanh bên (bấm-thả, không kéo) thì tự đóng; kéo xoay khối không làm đóng
+{let pd=null;const inNav=t=>t.closest&&(t.closest('nav')||t.closest('#nav-btn'));
+ document.addEventListener('pointerdown',e=>{pd=document.body.classList.contains('nav-open')&&!inNav(e.target)?[e.clientX,e.clientY]:null},true);
+ document.addEventListener('pointerup',e=>{if(pd&&Math.hypot(e.clientX-pd[0],e.clientY-pd[1])<6&&!inNav(e.target))document.body.classList.remove('nav-open');pd=null},true);}
 function go(h){const isMap=!h||h==='#s20';if(window.foxHome)window.foxHome(isMap);
   if(!isMap)setTimeout(()=>{const el=document.querySelector(h);if(el)el.scrollIntoView({block:'start'})},30)}
 links.forEach(l=>l.addEventListener('click',e=>{document.body.classList.remove('nav-open');const h=l.getAttribute('href');
@@ -1007,6 +1041,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classL
     HT:{n:[0,0,1],inn:'Hiển thị',out:'Hiển thị hồ ly',sub:'Đuôi',c:'#e8893c'},
     SR:{n:[0,0,-1],inn:'Sinh ra',out:'Sinh ra hồ ly',sub:'Phối giống · đảo anh đào',c:'#f28ab2'}};
   var FK=Object.keys(FD),OPP={AI:'DL',DL:'AI',TT:'TG',TG:'TT',HT:'SR',SR:'HT'};
+  // Màu mặt theo theme: đêm = bản sáng (gốc), ngày = bản đậm cho tương phản
+  var FDL={AI:'#1a7fb0',DL:'#59606f',TT:'#23934a',TG:'#a8760a',HT:'#c45f14',SR:'#c23a76'};
+  FK.forEach(function(k){var d=FD[k].c;Object.defineProperty(FD[k],'c',{get:function(){return document.documentElement.classList.contains('light')?FDL[k]:d}})});
   // [id, các mặt luật chạm (mặt chính trước), trạng thái, tên, mô tả]
   var N=[
 ["t_count","HT","chot","Số đuôi 1–9","Cáo có 1–9 đuôi. Mỗi đuôi = 1 ô skill = 1 mạng."],
@@ -1374,6 +1411,24 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classL
   N.forEach(function(n){n.r=B*0.04*(0.85+0.15*Math.sqrt(deg[n.id]))});
   // ===== vẽ =====
   var cv=document.getElementById('lg-cv'),ctx=cv.getContext('2d');
+  function TC(d,l){return document.documentElement.classList.contains('light')?l:d}// màu theo theme ngày/đêm
+  // Theme ngày: tự cân bằng màu. Mọi màu vẽ lên bản đồ được so tỉ lệ tương phản (WCAG) với nền sáng;
+  // thiếu thì giảm độ sáng (giữ sắc màu) tới khi đạt ≥ 3,5:1. Độ mờ (alpha) cũng được nâng lên một chút.
+  var FIT={},FIT_BG=[242,244,247],FIT_MIN=3.5;
+  function lum(c){return c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(s,v,i){return s+v*[.2126,.7152,.0722][i]},0)}
+  function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+  function hsl2rgb(h,s,l){function f(n){var k=(n+h*12)%12,a=s*Math.min(l,1-l);return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1))))}return [f(0),f(8),f(4)]}
+  function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===r?((g-b)/d+6)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}return [h,s,l]}
+  function fitCol(c){if(typeof c!=='string')return c;if(FIT[c]!==undefined)return FIT[c];var m,rgb,a='';
+    if((m=/^#([0-9a-f]{3,8})$/i.exec(c))){var h=m[1];if(h.length<6)h=h.split('').map(function(x){return x+x}).join('');rgb=[0,2,4].map(function(i){return parseInt(h.substr(i,2),16)});if(h.length===8)a=parseInt(h.substr(6,2),16)/255}
+    else if((m=/^rgba?\(([^)]+)\)$/i.exec(c))){var p=m[1].split(',').map(parseFloat);rgb=p.slice(0,3);if(p.length>3)a=p[3]}
+    if(!rgb)return FIT[c]=c;var hs=rgb2hsl(rgb[0],rgb[1],rgb[2]),out=rgb;
+    for(var i=0;i<40&&ratio(out,FIT_BG)<FIT_MIN;i++){hs[2]=Math.max(0,hs[2]-.025);out=hsl2rgb(hs[0],hs[1],hs[2])}
+    return FIT[c]=a===''?'rgb('+out.join(',')+')':'rgba('+out.join(',')+','+a+')'}
+  (function(){var P=CanvasRenderingContext2D.prototype;['fillStyle','strokeStyle','shadowColor'].forEach(function(k){var D=Object.getOwnPropertyDescriptor(P,k);
+      Object.defineProperty(ctx,k,{get:function(){return D.get.call(ctx)},set:function(v){D.set.call(ctx,document.documentElement.classList.contains('light')?fitCol(v):v)}})});
+    var GA=Object.getOwnPropertyDescriptor(P,'globalAlpha');
+    Object.defineProperty(ctx,'globalAlpha',{get:function(){return GA.get.call(ctx)},set:function(v){GA.set.call(ctx,document.documentElement.classList.contains('light')?1-Math.pow(1-Math.max(0,Math.min(1,v)),1.6):v)}})})();
   var rx=.45,ry=.7,zoom=1,auto=true,hot=false,sel=null,hover=null,W=0,H=0,cy_,sy_,cx_,sx_,F,DD=B*8,pulseOn=true;
   var lblIn=false,lblOut=false,goff={},noff={},soff={},eoff={},koff={};
   function resize(){var r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;ctx.setTransform(dp,0,0,dp,0,0)}
@@ -1402,7 +1457,53 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classL
   var WIN=20*60*1000,ACT={faces:{},nodes:{}},liveMsg='',PUL=[];
   function heat(t){if(!t)return 0;var a=Date.now()-t;return a<0?1:Math.max(0,1-a/WIN)}
   function nodeHeat(n){var h=heat(ACT.nodes[n.id]);n.f.forEach(function(f){h=Math.max(h,heat(ACT.faces[f])*0.8)});return h}
+  var LFT=0;// xung chạy cùng tốc độ với dây nét đứt: 1 px / 28 ms (~36 px/giây)
   function spawn(ei,strong){var e=E[ei];PUL.push({e:ei,t:0,dir:Math.random()<(strong?.8:.65)?1:-1,sp:(strong?.009:.005)+Math.random()*.004,len:strong?.3:.2,strong:strong,col:FD[byId[strong?(e[Math.random()<.5?0:1]):e[0]].f[0]].c})}
+  // Chữ tên mặt nằm phẳng trên mặt khối: chữ đậm, khung chữ ≈ 1/9 diện tích mặt; ngoài đọc từ ngoài, trong đọc từ trong (lật gương)
+  var FTC={};
+  function ftCanvas(txt,col){var LT=document.documentElement.classList.contains('light'),k=txt+'|'+col+'|'+(LT?1:0);if(FTC[k])return FTC[k];if(!document.createElement)return null;var c=document.createElement('canvas');if(!c.getContext)return null;var g=c.getContext('2d'),fs=64;g.font='bold '+fs+'px Consolas,monospace';var w=Math.ceil(g.measureText(txt).width)+40,h=Math.ceil(fs*1.25)+24;c.width=w;c.height=h;g.font='bold '+fs+'px Consolas,monospace';g.textBaseline='middle';g.lineJoin='round';g.shadowColor=col;g.shadowBlur=20;if(LT)col=fitCol(col);g.strokeStyle=col;g.shadowColor=col;g.lineWidth=12;g.globalAlpha=1;g.strokeText(txt,20,h/2);g.strokeText(txt,20,h/2);g.shadowBlur=0;g.globalAlpha=1;g.strokeStyle=LT?'#ffffff':'#0b0e14';g.lineWidth=2;g.strokeText(txt,20,h/2);g.fillStyle=LT?'#111318':'#ffffff';g.fillText(txt,20,h/2);return FTC[k]={c:c,w:w,h:h}}
+  function cross(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+  // Tên mặt: luôn nằm ngang màn hình, đặt ở tâm mặt (tên mod trên, "MC · …" dưới), tự né nhau không chồng chéo
+  var LB=[],LS={};
+  function faceText(f,txt,col,inner,al){var T=ftCanvas(txt,col);if(!T)return;var q=pj(mul(FD[f].n,B)),h=Math.max(14,Math.min(40,q.s*B*.3));
+    LB.push({k:f+(inner?'i':'o'),T:T,x:q.x,y:q.y+(inner?h*.62:-h*.62),h:h,w:h*T.w/T.h,al:al,pr:al})}
+  // Né va chạm có "trễ": giữ chỗ cũ nếu còn hợp lệ, và trượt mượt tới chỗ mới (không nhảy theo từng khung hình)
+  function flushLabels(){var dp=window.devicePixelRatio||1,placed=[];LB.sort(function(a,b){return b.pr-a.pr});
+    function free(L,y){return placed.every(function(P){return Math.abs(L.x-P.x)*2>=L.w+P.w+4||Math.abs(y-P.y)*2>=L.h+P.h})}
+    LB.forEach(function(L){var st=LS[L.k]||(LS[L.k]={dy:0,a:0,ty:0}),cand=[st.ty],ok=false,ty=0;
+      for(var t=0;t<7;t++)cand.push(t===0?0:(t%2?1:-1)*Math.ceil(t/2)*.5);
+      for(var c=0;c<cand.length&&!ok;c++){if(free(L,L.y+cand[c]*L.h)){ok=true;ty=cand[c]}}
+      var ta=1;if(!ok){ty=st.ty;if(L.pr<.5)ta=0}
+      st.ty=ty;st.dy+=(ty-st.dy)*.12;st.a+=(ta-st.a)*.12;
+      if(ta>0)placed.push({x:L.x,y:L.y+ty*L.h,w:L.w,h:L.h});
+      if(st.a<.02)return;var y=L.y+st.dy*L.h;
+      ctx.save();ctx.globalAlpha=L.al*st.a;ctx.setTransform(dp,0,0,dp,0,0);ctx.drawImage(L.T.c,L.x-L.w/2,y-L.h/2,L.w,L.h);ctx.restore()});
+    LB=[]}
+  // Khối nhỏ góc dưới phải: xoay cùng khối lớn, mỗi mặt ghi 2 tên (ngoài "… hồ ly" + trong "MC · …") = 12 tên
+  var MTX={};
+  function miniTex(f){var LT=document.documentElement.classList.contains('light'),fd=FD[f],k=f+'|'+(LT?1:0);if(MTX[k])return MTX[k];
+    var c=document.createElement('canvas'),S=512;c.width=c.height=S;var g=c.getContext('2d'),col=LT?fitCol(fd.c):fd.c;
+    g.fillStyle=LT?'#ffffff':'#161922';g.fillRect(0,0,S,S);g.globalAlpha=LT?.18:.28;g.fillStyle=col;g.fillRect(0,0,S,S);g.globalAlpha=1;
+    g.strokeStyle=col;g.lineWidth=14;g.strokeRect(7,7,S-14,S-14);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';
+    function line(t,y,max,fill,glow){var fs=max;g.font='bold '+fs+'px Consolas,monospace';while(g.measureText(t).width>S-60&&fs>20){fs-=2;g.font='bold '+fs+'px Consolas,monospace'}
+      g.strokeStyle=glow;g.lineWidth=fs*.22;g.strokeText(t,S/2,y);g.fillStyle=fill;g.fillText(t,S/2,y)}
+    var ws=fd.out.split(' '),l1=ws.length>2?ws.slice(0,-2).join(' '):fd.out,l2=ws.length>2?ws.slice(-2).join(' '):'';
+    line(l1,l2?150:190,92,LT?'#111318':'#ffffff',col);if(l2)line(l2,250,92,LT?'#111318':'#ffffff',col);
+    line('MC · '+fd.inn,390,60,LT?'#2f6fb5':'#8fc4ff',LT?'#ffffff':'#0b0e14');
+    return MTX[k]=c}
+  function drawMini(){if(!MR||W<200)return;var hs=Math.max(46,Math.min(80,Math.min(W,H)*.09)),rb=cv.getBoundingClientRect(),vh=Math.min(H,window.innerHeight-rb.top),vw=Math.min(W,window.innerWidth-rb.left),cx=vw-hs*2.2,cy=vh-hs*2.2,dp=window.devicePixelRatio||1;
+    function P(v){var r=rot(v[0],v[1],v[2]);return {x:cx+r[0]*hs,y:cy+r[1]*hs,z:r[2]}}
+    var FS=FK.map(function(f){var n=FD[f].n;return {f:f,n:n,z:rot(n[0],n[1],n[2])[2]}}).filter(function(o){return o.z<-.02}).sort(function(a,b){return b.z-a.z});
+    ctx.save();ctx.setLineDash([]);
+    FS.forEach(function(o){var n=o.n,ax=[0,1,2].filter(function(k){return !n[k]}),A=[0,0,0],Bv=[0,0,0];A[ax[0]]=1;Bv[ax[1]]=1;
+      var c=P(n),pa=P(add(n,A)),pb=P(add(n,Bv)),va=[pa.x-c.x,pa.y-c.y],vb=[pb.x-c.x,pb.y-c.y];
+      // trục nằm ngang hơn làm chiều chữ (hướng phải), trục còn lại hướng xuống: chữ không bao giờ bị lật gương
+      var u=Math.abs(va[0])*Math.hypot(vb[0],vb[1])>=Math.abs(vb[0])*Math.hypot(va[0],va[1])?va:vb,v=u===va?vb:va;
+      if(u[0]<0)u=[-u[0],-u[1]];if(u[0]*v[1]-u[1]*v[0]<0)v=[-v[0],-v[1]];
+      var T=miniTex(o.f),S=T.width,ox=c.x-u[0]-v[0],oy=c.y-u[1]-v[1];
+      ctx.globalAlpha=Math.min(1,(-o.z-.02)/.25)*.95+.05;
+      ctx.setTransform(dp*2*u[0]/S,dp*2*u[1]/S,dp*2*v[0]/S,dp*2*v[1]/S,dp*ox,dp*oy);ctx.drawImage(T,0,0)});
+    ctx.restore()}
   function draw(){
     if(!MR)spin(0,0);if(!drag){var b=auto?BASE:0,tx=DIR[0]*b,ty=DIR[1]*b;if(REL){var u=Math.min(1,(performance.now()-REL.t)/EASE_MS),f=(1-u)*(1-u);VEL=[tx+(REL.v[0]-tx)*f,ty+(REL.v[1]-ty)*f];if(u>=1)REL=null}else VEL=[tx,ty];if(Math.abs(VEL[0])+Math.abs(VEL[1])>1e-6)spin(VEL[0],VEL[1])}F=Math.min(W,H)*1.3*zoom;
     ctx.clearRect(0,0,W,H);ctx.lineCap='round';
@@ -1412,11 +1513,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classL
     // mặt: nhãn trong + ngoài, sáng khi hoạt động
     FK.forEach(function(f){if(goff[f])return;var fd=FD[f],nf=fd.n,ax=axisOf(f),o=[0,1,2].filter(function(k){return k!==ax}),hf=heat(ACT.faces[f]);
       var sq=[[-1,-1],[1,-1],[1,1],[-1,1]].map(function(q){var p=mul(nf,B);p[o[0]]=q[0]*B;p[o[1]]=q[1]*B;return pj(p)});
-      ctx.globalAlpha=.035+hf*.22;ctx.fillStyle=fd.c;ctx.beginPath();ctx.moveTo(sq[0].x,sq[0].y);for(var k=1;k<4;k++)ctx.lineTo(sq[k].x,sq[k].y);ctx.closePath();ctx.fill();ctx.globalAlpha=.5;ctx.strokeStyle='#5b6688';ctx.lineWidth=1.2;ctx.stroke();
+      ctx.globalAlpha=.035+hf*.22;ctx.fillStyle=fd.c;ctx.beginPath();ctx.moveTo(sq[0].x,sq[0].y);for(var k=1;k<4;k++)ctx.lineTo(sq[k].x,sq[k].y);ctx.closePath();ctx.fill();ctx.globalAlpha=.5;ctx.strokeStyle=TC('#5b6688','#8a93ad');ctx.lineWidth=1.2;ctx.stroke();
       if(hf>0){ctx.globalAlpha=.4+.6*hf*(0.6+0.4*Math.sin(Date.now()/300));ctx.strokeStyle=fd.c;ctx.lineWidth=2;ctx.stroke()}
-      var front=rot(nf[0],nf[1],nf[2])[2]<0,qi=pj(mul(nf,B*0.86)),tin='MC · '+fd.inn;ctx.globalAlpha=front?.35:.8;ctx.fillStyle='#8fc4ff';ctx.font='11px Consolas,monospace';ctx.fillText(tin,qi.x-ctx.measureText(tin).width/2,qi.y+4);
-      var qo=pj(mul(nf,B+D*2+34));ctx.globalAlpha=front?.95:.45;ctx.fillStyle=fd.c;ctx.font='bold 12.5px Consolas,monospace';ctx.fillText(fd.out,qo.x-ctx.measureText(fd.out).width/2,qo.y+4)});
-ctx.setLineDash([]);
+      var front=rot(nf[0],nf[1],nf[2])[2]<0;
+      });// tên 12 mặt chuyển sang khối nhỏ ở góc (drawMini)
+    ctx.setLineDash([]);
     // đường nối thẳng (mặt cắt dây ở giữa)
     var nb={};if(sel){if(DOMI&&CH){for(var k in CH)nb[k]=1;E.forEach(function(e){if(e[1]===sel)nb[e[0]]=1})}else{nb[sel]=1;E.forEach(function(e){if(e[0]===sel)nb[e[1]]=1;if(e[1]===sel)nb[e[0]]=1})}}
     var EP=E.map(function(e,ei){if(!visE(e))return null;var a=byId[e[0]].p,b=byId[e[1]].p,pts=[];for(var i=0;i<=SAMP;i++)pts.push(pj(curve3(a,b,i/SAMP)));
@@ -1427,21 +1528,22 @@ ctx.setLineDash([]);
       if(kind==='red'){// đỏ: va chạm / rủi ro, luôn sáng
         ln('#ff4d4d',dim?.08:.18,lw+4);ln('#ff4d4d',dim?.25:.95,lw)}
       else if(inCh){// trắng: thuộc chuỗi domino của node đang bấm
-        ln('#ffffff',.16*ka,lw+4);ln('#ffffff',.95*ka,lw)}
+        ln(TC('#ffffff','#1d2230'),.16*ka,lw+4);ln(TC('#ffffff','#1d2230'),.95*ka,lw)}
       else if(kind==='norm'){// thường: không sáng
-        ln('#7d8596',dim?.05:(.22+.4*hE),lw)}
+        ln(TC('#7d8596','#5d6577'),dim?.05:(TC(.22,.32)+.4*hE),lw)}
       if(kind==='wave'&&pulseOn){// sóng màu liên tục theo màu mặt, luôn chạy kể cả khi đang chọn node
         var L=Math.hypot(P1.x-P0.x,P1.y-P0.y);if(!inCh)ln(fc,dim?.06:.18,lw);
         ln(fc,dim?.3:.95,Math.max(1.4,lw),[10,16],-(Date.now()/28)%26)}
       else if(kind==='wave'&&!inCh)ln(fc,dim?.08:.5,lw,[6,5]);
-      if(inCh){var m=pts[SAMP>>1],m2=pts[(SAMP>>1)+1],ang=Math.atan2(m2.y-m.y,m2.x-m.x);ctx.setLineDash([]);ctx.globalAlpha=.95*ka;ctx.fillStyle=kind==='red'?'#ff4d4d':'#ffffff';ctx.beginPath();
+      if(inCh){var m=pts[SAMP>>1],m2=pts[(SAMP>>1)+1],ang=Math.atan2(m2.y-m.y,m2.x-m.x);ctx.setLineDash([]);ctx.globalAlpha=.95*ka;ctx.fillStyle=kind==='red'?'#ff4d4d':TC('#ffffff','#1d2230');ctx.beginPath();
         ctx.moveTo(m.x+Math.cos(ang)*7,m.y+Math.sin(ang)*7);ctx.lineTo(m.x+Math.cos(ang+2.5)*6,m.y+Math.sin(ang+2.5)*6);ctx.lineTo(m.x+Math.cos(ang-2.5)*6,m.y+Math.sin(ang-2.5)*6);ctx.fill()}
       return pts});
     ctx.setLineDash([]);ctx.lineDashOffset=0;
     // xung sáng theo hoạt động thật (file vừa sửa): chạy dọc dây của mặt đang làm
     if(pulseOn){EP.forEach(function(p,i){if(!p)return;var e=E[i],h=Math.max(nodeHeat(byId[e[0]]),nodeHeat(byId[e[1]]));if(h>0&&Math.random()<.03*h)spawn(i,true)});
       ctx.lineWidth=1.6;
-      PUL=PUL.filter(function(p){p.t+=p.sp;if(p.t>1+p.len)return false;var pts=EP[p.e];if(!pts)return false;
+      var nowT=performance.now(),dtf=Math.min(100,nowT-(LFT||nowT));LFT=nowT;
+      PUL=PUL.filter(function(p){var pts=EP[p.e];if(!pts)return false;var Lp=Math.max(20,Math.hypot(pts[SAMP].x-pts[0].x,pts[SAMP].y-pts[0].y));p.t+=(dtf/28)/Lp;if(p.t>1+p.len)return false;
         function at(tt){tt=Math.max(0,Math.min(1,tt));if(p.dir<0)tt=1-tt;var fi=tt*SAMP,i0=Math.min(SAMP-1,Math.floor(fi)),fr=fi-i0,a=pts[i0],b=pts[i0+1];return [a.x+(b.x-a.x)*fr,a.y+(b.y-a.y)*fr]}
         ctx.strokeStyle=p.col;for(var k=0;k<3;k++){var t1=p.t-p.len*k/3,t0=p.t-p.len*(k+1)/3;if(t1<0)break;if(t0>1)continue;
           ctx.globalAlpha=.95*(1-k/3);ctx.beginPath();var q=at(t0);ctx.moveTo(q[0],q[1]);for(var j=1;j<=4;j++){q=at(t0+(t1-t0)*j/4);ctx.lineTo(q[0],q[1])}ctx.stroke()}
@@ -1457,10 +1559,10 @@ ctx.setLineDash([]);
       ctx.fillStyle=col;ctx.beginPath();ctx.arc(q.x,q.y,R,0,6.283);ctx.fill();ctx.lineWidth=n.id===sel?3:2;ctx.strokeStyle=SC[n.st];ctx.stroke();
       ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(q.x-R*.3,q.y-R*.3,R*.35,0,6.283);ctx.fill();}
       if(n.k!=='P'&&n.k!=='M'&&n.k!=='C'&&n.k!=='F'){ctx.fillStyle='#0f1115';ctx.font='bold '+Math.max(8,R*.9)+'px Consolas,monospace';var g2=n.k==='T'?'◆':(n.k==='E'?'▸':'◇');ctx.fillText(g2,q.x-ctx.measureText(g2).width/2,q.y+R*.32)}
-      if(n.id===sel||n.id===hover){ctx.lineWidth=1;ctx.strokeStyle='#fff';ctx.beginPath();ctx.arc(q.x,q.y,R+4,0,6.283);ctx.stroke()}
-      var la;if(!dim&&(nb[n.id]||n.id===hover||(n.k==='C'&&!n.empty)||((n.k==='M'||n.k==='F')?lblIn:lblOut))&&(la=torchA(n,q))>0){ctx.globalAlpha=la;ctx.font=(n.id===sel?'bold ':'')+'11.5px Consolas,monospace';ctx.fillStyle='#e6e9ef';ctx.fillText(n.t,q.x+R+4,q.y+4)}});
+      if(n.id===sel||n.id===hover){ctx.lineWidth=1;ctx.strokeStyle=TC('#fff','#1d2230');ctx.beginPath();ctx.arc(q.x,q.y,R+4,0,6.283);ctx.stroke()}
+      var la;if(!dim&&(nb[n.id]||n.id===hover||(n.k==='C'&&!n.empty)||((n.k==='M'||n.k==='F')?lblIn:lblOut))&&(la=torchA(n,q))>0){ctx.globalAlpha=la;ctx.font=(n.id===sel?'bold ':'')+'11.5px Consolas,monospace';ctx.fillStyle=TC('#e6e9ef','#1d2230');ctx.fillText(n.t,q.x+R+4,q.y+4)}});
     if(TORCH&&TM&&!drag){ctx.globalAlpha=.10;ctx.strokeStyle='#f0c05a';ctx.lineWidth=1;ctx.setLineDash([4,6]);ctx.beginPath();ctx.arc(TM[0],TM[1],TR,0,6.283);ctx.stroke();ctx.setLineDash([])}
-    PROJ=proj;ctx.globalAlpha=1;requestAnimationFrame(draw)}
+    drawMini();PROJ=proj;ctx.globalAlpha=1;requestAnimationFrame(draw)}
   var PROJ=[];
   function pick(mx,my,tol){tol=tol||4;var best=null,bd=1e9;PROJ.forEach(function(q){if(!q.R)return;var d=Math.hypot(q.x-mx,q.y-my),sc=d-q.R;if(sc<tol&&sc<bd){bd=sc;best=q.n.id}});return best}
   var drag=false,lx=0,ly=0,moved=0;
@@ -1555,6 +1657,20 @@ ctx.setLineDash([]);
   document.getElementById('lg-rot').onclick=function(){auto=!auto;this.textContent=auto?'⏸ Dừng xoay':'▶ Xoay tự động'};
   document.getElementById('lg-hot').onclick=function(){hot=!hot;this.textContent=hot?'Hiện tất cả':'Chỉ hiện va chạm và câu treo'};
   document.getElementById('lg-reset').onclick=function(){rx=.45;ry=.7;MR=null;DIR=[1,0];VEL=[BASE,0];REL=null;zoom=1;panX=0;panY=0;select(null)};
+  // ===== tự tải lại: khi FOX_WIKI.html (hoặc trọng số) trên máy đổi, mọi trình duyệt đang mở wiki tự tải bản mới, giữ góc nhìn =====
+  (function(){var KEY='foxwiki.reload.state',VER=null,PEND=null;
+    try{var st=JSON.parse(sessionStorage.getItem(KEY)||'null');sessionStorage.removeItem(KEY);
+      if(st&&Date.now()-st.t<60000){if(st.MR)MR=st.MR;zoom=st.zoom;panX=st.px;panY=st.py;if(st.dir){DIR=st.dir;VEL=[BASE*DIR[0],BASE*DIR[1]]}if(st.nav)document.body.classList.add('nav-open');
+        setTimeout(function(){if(st.sel&&byId[st.sel])select(st.sel);if(st.y)window.scrollTo(0,st.y)},300)}}catch(e){}
+    function ver(){return fetch('foxwiki_version.json?'+Date.now(),{cache:'no-store'}).then(function(r){if(r.ok)return r.json().then(function(j){return j.v});if(r.status!==404)throw 0;
+      // server cũ chưa có đường này: dùng kích thước file
+      return fetch(location.pathname+'?'+Date.now(),{method:'HEAD',cache:'no-store'}).then(function(h){if(!h.ok)throw 0;return h.headers.get('content-length')})})}
+    function busy(){var e=document.activeElement;return !!(e&&(e.isContentEditable||(/^(TEXTAREA|SELECT)$/.test(e.tagName))||(e.tagName==='INPUT'&&!/^(checkbox|range|radio|button)$/.test(e.type))))||drag||pan||!!T}
+    function save(){try{sessionStorage.setItem(KEY,JSON.stringify({t:Date.now(),MR:MR,zoom:zoom,px:panX,py:panY,dir:DIR,sel:sel,nav:document.body.classList.contains('nav-open'),y:window.scrollY}))}catch(e){}}
+    function check(){if(document.hidden||location.protocol==='file:')return;ver().then(function(v){if(!v)return;if(VER===null){VER=v;return}
+      if(v===VER){PEND=null;return}if(PEND!==v){PEND=v;return}   // đổi 2 lần hỏi liên tiếp giống nhau = ghi file xong
+      if(busy())return;save();location.reload()}).catch(function(){})}
+    setInterval(check,3000);check();document.addEventListener('visibilitychange',check)})();
   // ===== nguồn hoạt động: foxwiki_activity.json (do script theo dõi ghi) =====
   var LIVE=document.getElementById('lg-live'),simT=0;
   function ago(t){var m=Math.round((Date.now()-t)/60000);return m<1?'vừa xong':m+' phút trước'}
@@ -1566,9 +1682,16 @@ ctx.setLineDash([]);
       if(Date.now()-simT>WIN){ACT.faces=F2;ACT.nodes=N2}else{for(var f in F2)ACT.faces[f]=F2[f];for(var k in N2)ACT.nodes[k]=N2[k]}
       liveMsg=last&&heat(last.t)>0?'Mới nhất: '+last.w+' ('+ago(last.t)+')':'';showLive()})
     .catch(function(){liveMsg='chưa nối nguồn hoạt động (server chưa cập nhật: gõ fw -stop rồi fw -serve) — đang chạy xung nền';showLive()})}
-  document.getElementById('lg-sim').onclick=function(){var f=FK[Math.floor(Math.random()*FK.length)],now=Date.now();simT=now;ACT.faces[f]=now;
-    var L=N.filter(function(n){return n.f.indexOf(f)>=0});for(var i=0;i<3&&L.length;i++)ACT.nodes[L.splice(Math.floor(Math.random()*L.length),1)[0].id]=now;
-    liveMsg='(thử) giả lập đang sửa '+FD[f].out;showLive()};
+  // Kích hoạt: bật/tắt giả lập hoạt động trên cả khối (mọi mặt), chạy liên tục tới khi tắt
+  var SIM=null,SB=document.getElementById('lg-sim');
+  function simTick(){var now=Date.now();simT=now;FK.forEach(function(f){ACT.faces[f]=now;
+      var L=N.filter(function(n){return n.f.indexOf(f)>=0});for(var i=0;i<2&&L.length;i++)ACT.nodes[L.splice(Math.floor(Math.random()*L.length),1)[0].id]=now});
+    liveMsg='(kích hoạt) giả lập hoạt động trên cả khối';showLive()}
+  function setSim(on){if(on&&!SIM){simTick();SIM=setInterval(simTick,1500)}else if(!on&&SIM){clearInterval(SIM);SIM=null;simT=0;ACT.faces={};ACT.nodes={};liveMsg='';poll()}
+    SB.textContent=on?'⏹ Dừng kích hoạt':'⚡ Kích hoạt';SB.setAttribute('aria-pressed',on?'true':'false');SB.style.background=on?'#3a5a2a':'';
+    try{sessionStorage.setItem('foxwiki.sim',on?'1':'0')}catch(e){}}
+  SB.onclick=function(){setSim(!SIM)};
+  try{if(sessionStorage.getItem('foxwiki.sim')==='1')setSim(true)}catch(e){}
   poll();setInterval(poll,5000);setInterval(showLive,30000);
   // thống kê + điểm nóng
   var c={chot:0,ban:0,mo:0,mc:0,hub:0},kc={P:0,T:0,E:0,D:0,M:0,F:0,C:0};N.forEach(function(n){c[n.st]++;kc[n.k]++});

@@ -958,6 +958,17 @@ function Start-FoxWikiServerLoop {
                     $response.Headers.Add('Cache-Control', 'no-store')
                     $response.ContentLength64 = $bytes.Length
                     if ($request.HttpMethod -eq 'GET') { $response.OutputStream.Write($bytes, 0, $bytes.Length) }
+                } elseif ($path -eq '/foxwiki_version.json') {
+                    # Moc sua file: trang wiki hoi 3 giay mot lan, doi thi tu tai lai (moi trinh duyet dang mo)
+                    $wfile = Join-Path (Get-FoxRoot) 'foxwiki_weights.json'
+                    $v = foreach ($f in @($wiki, $wfile)) {
+                        if (Test-Path -LiteralPath $f -PathType Leaf) { (Get-Item -LiteralPath $f).LastWriteTimeUtc.Ticks } else { 0 }
+                    }
+                    $bytes = [Text.Encoding]::UTF8.GetBytes('{"v":"' + ($v -join '-') + '"}')
+                    $response.ContentType = 'application/json; charset=utf-8'
+                    $response.Headers.Add('Cache-Control', 'no-store')
+                    $response.ContentLength64 = $bytes.Length
+                    if ($request.HttpMethod -eq 'GET') { $response.OutputStream.Write($bytes, 0, $bytes.Length) }
                 } elseif ($path -eq '/foxwiki_weights.json') {
                     # Trong so domino do tools\foxweights.ps1 tinh tu ma nguon
                     $wfile = Join-Path (Get-FoxRoot) 'foxwiki_weights.json'

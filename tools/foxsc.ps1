@@ -545,8 +545,17 @@ function Foxctx {
 
 function New-FoxClaudeMd {
     <# .SYNOPSIS
-    Tao CLAUDE.md o goc repo voi khung mac dinh, neu file chua co. #>
-    $path = Join-Path (Get-FoxRoot) 'CLAUDE.md'
+    Tao docs\noi_bo\ai\CLAUDE.md voi khung mac dinh, neu file chua co.
+    Dong thoi tao CLAUDE.local.md o goc repo (khong len git) tro toi file do. #>
+    $root = Get-FoxRoot
+    $utf8 = New-Object System.Text.UTF8Encoding($false)
+    $local = Join-Path $root 'CLAUDE.local.md'
+    if (-not (Test-Path -LiteralPath $local)) {
+        [IO.File]::WriteAllLines($local, [string[]]@('@docs/noi_bo/ai/CLAUDE.md'), $utf8)
+    }
+    $dir = Join-Path $root 'docs\noi_bo\ai'
+    if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
+    $path = Join-Path $dir 'CLAUDE.md'
     if (Test-Path -LiteralPath $path) { return $path }
     $lines = @(
         '# CLAUDE.md'
@@ -587,7 +596,6 @@ function New-FoxClaudeMd {
         '- Khong sua hay xoa du lieu trong run/ (world, config) khi chua duoc yeu cau.'
         '- Khong commit ma nguon Minecraft da decompile.'
     )
-    $utf8 = New-Object System.Text.UTF8Encoding($false)
     [IO.File]::WriteAllLines($path, [string[]]$lines, $utf8)
     Write-Host "Da tao $path"
     return $path
@@ -595,7 +603,7 @@ function New-FoxClaudeMd {
 
 function Foxmd {
     <# .SYNOPSIS
-    Mo CLAUDE.md o goc repo, tao khung neu chua co. #>
+    Mo docs\noi_bo\ai\CLAUDE.md, tao khung neu chua co. #>
     Open-FoxFile (New-FoxClaudeMd)
 }
 

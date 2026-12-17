@@ -3,13 +3,13 @@
 	"id": "foxai",
 	"version": "${version}",
 	"name": "Fox AI",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Smarter AI behavior for foxes (work in progress).",
 	"authors": [
-		"Me!"
+		"Hoang Dang Khoa"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://github.com/HdkhoaXXI/fox-ai-mod",
+		"sources": "https://github.com/HdkhoaXXI/fox-ai-mod"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/foxai/icon.png",
